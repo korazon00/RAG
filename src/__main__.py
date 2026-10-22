@@ -2,7 +2,7 @@ from pathlib import Path
 from chunker import Chunk
 
 
-def spliter(content, file_path, separators=None, max_chunk_size=200, start=0, end=None) -> list:
+def splitter(content, file_path, separators=None, max_chunk_size=200, start=0, end=None) -> list:
 
     if max_chunk_size <= 0:
         raise ValueError("max_chunk_size must be positive")
@@ -20,13 +20,14 @@ def spliter(content, file_path, separators=None, max_chunk_size=200, start=0, en
             start = start,
             end = end
         )]
-    
-    end = max_chunk_size
+
+    chunks = []
 
     for separator in separators:
-        end_pos = content.rfind(separator)
-        if end_pos == -1 or start - end_pos > max_chunk_size:
-            ...
+        splited_content = content.split(separator)
+        for chunk in splited_content:
+            if len(chunk) <= max_chunk_size:
+                chunks.append(chunk)
 
 
     
