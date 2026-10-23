@@ -10,12 +10,12 @@ def splitter(content, file_path, separators=None, max_chunk_size=200, start=0, e
     if end is None:
         end = len(content)
 
-    if not separators:
+    if separators is None:
         separators = ["\n\n", "\n", ".", ",", " "]
     
     if end - start <= max_chunk_size:
         return [Chunk(
-            content = content,
+            content = content[start: end],
             file_path = str(file_path),
             start = start,
             end = end
@@ -35,12 +35,11 @@ def splitter(content, file_path, separators=None, max_chunk_size=200, start=0, e
         stop_here = limit
 
     chunk = Chunk(
-        content = content,
+        content = content[start: stop_here],
         file_path = str(file_path),
         start = start,
         end = stop_here
     )
-
     return [chunk] + splitter(
         content, file_path, separators, max_chunk_size, stop_here, end
     )
@@ -61,5 +60,3 @@ for file_path in vllm.rglob("*"):
             file_path
             )
 
-for chunk in chunks:
-    print(chunk.content[chunk.start:chunk.end])
