@@ -1,5 +1,5 @@
 from pathlib import Path
-from chunker import Chunk
+from .chunker import Chunk
 
 
 def splitter(content, file_path, separators=None, max_chunk_size=200, start=0, end=None) -> list:
@@ -36,7 +36,7 @@ def splitter(content, file_path, separators=None, max_chunk_size=200, start=0, e
 
     chunk = Chunk(
         content = content,
-        file_path = file_path,
+        file_path = str(file_path),
         start = start,
         end = stop_here
     )
@@ -49,15 +49,17 @@ def splitter(content, file_path, separators=None, max_chunk_size=200, start=0, e
 
 
 
-
+chunks = []
 
 vllm = Path("vllm-0.10.1")
 
 for file_path in vllm.rglob("*"):
     if file_path.suffix in [".txt", ".md"]:
         content = file_path.read_text()
-        spliter(
+        chunks += splitter(
             content,
             file_path
             )
-        break
+
+for chunk in chunks:
+    print(chunk.content[chunk.start:chunk.end])
