@@ -1,5 +1,6 @@
 from pathlib import Path
 from .chunker import Chunk
+import time
 
 
 def text_splitter(content, file_path, max_chunk_size=200) -> list[Chunk]:
@@ -46,17 +47,26 @@ def python_splitter(content, file_path, max_chunk_size=200) -> list[Chunk]:
     
     chunks = []
     start = 0
+    class_pos = 0
+    def_pos = 0
     limit = max_chunk_size
 
-    while(start < len(content)-1):
+    while(start < len(content)):
         text = content[start: limit]
-        # print(text)
+
         if "class" in text:
-            last = text.rfind("class")
-        elif "def" in text:
-            last = text.rfind("def")
+            class_pos = text.rfind("class ")
+        if "def" in text:
+            def_pos = text.rfind("def ")
+        if (class_pos + def_pos) <= 0:
+            last = len(text)
         else:
-            last = len(text) - 1
+            last = max(class_pos, def_pos)
+
+        # print(f"start:::: {start}" )
+        # print(f"limit:::: {limit}" )
+        # print(f"last:::: {last}" )
+        # time.sleep(1)
 
         chunk = Chunk(
             content = content[start: start + last],
@@ -66,10 +76,8 @@ def python_splitter(content, file_path, max_chunk_size=200) -> list[Chunk]:
         )
 
         chunks.append(chunk)
-        print(chunk.content)
         start += last
         limit = start + max_chunk_size
-        # print(start, limit)
 
     return chunks
 
