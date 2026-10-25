@@ -48,19 +48,15 @@ def python_splitter(content, file_path, max_chunk_size=200) -> list[Chunk]:
     start = 0
     limit = max_chunk_size
 
-    while(start < len(content)):
+    while(start < len(content)-1):
         text = content[start: limit]
-
+        # print(text)
         if "class" in text:
             last = text.rfind("class")
         elif "def" in text:
             last = text.rfind("def")
-        elif "while" in text:
-            last = text.rfind("while")
-        elif "if" in text:
-            last = text.rfind("if")
         else:
-            last = len(text)
+            last = len(text) - 1
 
         chunk = Chunk(
             content = content[start: start + last],
@@ -70,9 +66,10 @@ def python_splitter(content, file_path, max_chunk_size=200) -> list[Chunk]:
         )
 
         chunks.append(chunk)
-
+        print(chunk.content)
         start += last
         limit = start + max_chunk_size
+        # print(start, limit)
 
     return chunks
 
@@ -81,19 +78,25 @@ def python_splitter(content, file_path, max_chunk_size=200) -> list[Chunk]:
 
 
 
-text_chunks = []
+chunks = []
 
 vllm = Path("vllm-0.10.1")
 
 for file_path in vllm.rglob("*"):
-    if file_path.suffix in [".txt", ".md"]:
+    # if file_path.suffix in [".txt", ".md"]:
+    #     content = file_path.read_text()
+    #     chunks += text_splitter(
+    #         content,
+    #         file_path
+    #         )
+    if file_path.suffix == ".py":
         content = file_path.read_text()
-        text_chunks += text_splitter(
+        chunks += python_splitter(
             content,
             file_path
             )
 
-for chunk in text_chunks:
+for chunk in chunks:
     print(chunk.content)
     print(f"size === {len(chunk.content)}")
     print("#" * 20)
