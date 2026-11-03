@@ -1,13 +1,12 @@
 
 
-def constellation_mapper(stars: list[tuple[int, int]], dim: int) -> list[str]:
+n = input()
 
-    res = [['.'] * dim for _ in range(dim)]
+start = n[0]
+end = n[1]
+h = int(ord(end) - ord(start))
+s = n[2:]
 
-    # return res
-
-    for x, y in stars:
-        res[x][y] = '*' 
-
-    return ["".join(star) for star in res]
-print(constellation_mapper([(0, 0), (0, 0), (1, 1)], 2))
+for i in range(int(s)):
+    print(start)
+    start = chr(ord(start) + h)

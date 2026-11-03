@@ -4,11 +4,12 @@ import math
 
 
 class BM25():
-    def __init__(self,query: str, chunks: List[Chunk]):
+    def __init__(self, query: str, chunks: List[Chunk]):
         self.chunks  = chunks
         self.query = query
         self.N = len(chunks)
-        self.query_tokens = query.lower().split()
+        self.K = 1.2
+        self.b = 0.75
 
 
     def chunk_tokenizer(self) -> List[List[str]]:
@@ -39,9 +40,26 @@ class BM25():
         idf = math.log((self.N - df[word] + 0.5) / (df[word] +0.5) + 1)
         return idf
 
+    def compute_tf_score(self, tf, doc_length):
+        avgdl = self.average_document_length()
+  
+        tf_score = (
+            tf * (self.k +  1)
+            ) / (
+                tf + self.K * (1 - self.b + (self.b * (abs(doc_length) / avgdl))))
+        return tf_score
+
     def average_document_length(self):
         return (sum(len(chunk.content.split()) for chunk in self.chunks) / self.N)
 
+
+
+    def compute_score(self, document: List[str]):
+        query_tokens = self.query.lower().split()
+        query_words  = {w: 0 for w in query_tokens}
+
+        for w in query_words:
+            query_words[w] = document.count(w)
 
 
 
