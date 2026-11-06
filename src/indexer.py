@@ -1,6 +1,7 @@
 from typing import List, Dict
 from chunker import Chunk
 import math
+import time
 
 
 class BM25():
@@ -8,16 +9,21 @@ class BM25():
         self.chunks  = chunks
         self.query = query
         self.N = len(chunks)
-        self.K = 1.2
+        self.K1 = 1.2
         self.b = 0.75
+
+        self.chunks_words = self.chunk_tokenizer()
+        self.df = self.document_frequency(self.chunks_words)
+        self.avgdl = self.average_document_length()
 
 
     def chunk_tokenizer(self) -> List[List[str]]:
         res = []
+        i = 0
         for chunk in self.chunks:
             res.append(chunk.content.lower().split())
-            print(res)
-
+            # print(i)
+            # i += 1
         return res
 
     def document_frequency(self, chunks_words: List[List[str]]) -> Dict[str, int]:
@@ -33,11 +39,11 @@ class BM25():
 
 
     def idf(self, word: str):
-        chunks_words = self.chunk_tokenizer()
-        df = self.document_frequency(chunks_words)
-        if word not in df:
+        # chunks_words = self.chunk_tokenizer()
+        # df = self.document_frequency(chunks_words)
+        if word not in self.df:
             return 0.0
-        idf = math.log((self.N - df[word] + 0.5) / (df[word] +0.5) + 1)
+        idf = math.log((self.N - self.df[word] + 0.5) / (self.df[word] +0.5) + 1)
         return idf
 
 
@@ -46,12 +52,12 @@ class BM25():
 
 
     def tf_score(self, tf, doc_length):
-        avgdl = self.average_document_length()
+        # avgdl = self.average_document_length()
   
         tf_score = (
-            tf * (self.K +  1)
+            tf * (self.K1 +  1)
             ) / (
-                tf + self.K * (1 - self.b + (self.b * (doc_length / avgdl))))
+                tf + self.K1 * (1 - self.b + (self.b * (doc_length / self.avgdl))))
         return tf_score
 
 
@@ -71,19 +77,16 @@ class BM25():
             
         return word_score
 
-    def bm_25_score(self):
-        chunks = self.chunk_tokenizer()
+    def bm_25_score(self, top_k: int):
+        # chunks = self.chunk_tokenizer()
+
         chunks_scores = {}
 
-        for index, document in enumerate(chunks):
+        for index, document in enumerate(self.chunks_words):
             chunks_scores[index] = self.compute_score(document)
 
-        return chunks_scores
+        sorted_scores = sorted(chunks_scores.items(), key=lambda x: x[1], reverse=True)
 
-            
-
-
-
-ggg = BM25("ihin", [])
-print(ggg.document_frequency([["kkkkkkk", "jjjjjjj"], ["ytrew", "jjjjjjj"]]))
-print(ggg.idf("jjjjjjj"))
+        best_chunks = [self.chunks[index] for index, score in sorted_scores]
+        
+        return best_chunks[:top_k]
