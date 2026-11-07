@@ -31,7 +31,7 @@ splitter = Splitter(max_chunk_size=2000)
 chunks = splitter.splitter("vllm-0.10.1")
 
 bm_25 = BM25(query, chunks)
-print("^^^^^^^^6")
+
 best_chunks = bm_25.bm_25_score(5)
 for chunk in best_chunks:
     print(chunk.content)

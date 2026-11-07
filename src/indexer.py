@@ -29,8 +29,6 @@ class BM25():
         i = 0
         for chunk in self.chunks:
             res.append(self.tokenizer(chunk.content))
-            print(i)
-            i += 1
         return res
 
     def document_frequency(self, chunks_words: List[List[str]]) -> Dict[str, int]:
