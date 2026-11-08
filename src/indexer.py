@@ -7,9 +7,8 @@ from tqdm import tqdm
 
 
 class BM25():
-    def __init__(self, query: str, chunks: List[Chunk]):
+    def __init__(self,chunks: List[Chunk]):
         self.chunks  = chunks
-        self.query = query
         self.N = len(chunks)
         self.K1 = 1.2
         self.b = 0.75
@@ -40,7 +39,7 @@ class BM25():
         #         if word in lst:
         #             words_dict[word] += 1
 
-        for lst in tqdm(chunks_words):
+        for lst in chunks_words:
             for word in set(lst):
                 words_dict[word] = words_dict.get(word, 0) + 1        
 
@@ -68,8 +67,8 @@ class BM25():
         return tf_score
 
 
-    def compute_score(self, document: List[str]):
-        query_tokens = self.query.lower().split()
+    def compute_score(self, query: str,document: List[str]):
+        query_tokens = query.lower().split()
         query_words  = {w: 0 for w in query_tokens}
 
         word_score = 0
@@ -84,12 +83,12 @@ class BM25():
             
         return word_score
 
-    def bm_25_score(self, top_k: int):
+    def bm_25_score(self, query: str, top_k: int):
 
         chunks_scores = {}
 
         for index, document in enumerate(self.chunks_words):
-            chunks_scores[index] = self.compute_score(document)
+            chunks_scores[index] = self.compute_score(query, document)
 
         sorted_scores = sorted(chunks_scores.items(), key=lambda x: x[1], reverse=True)
 
