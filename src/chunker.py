@@ -46,8 +46,8 @@ class Splitter():
             chunk = Chunk(
                 content = content[start: start+last],
                 file_path = str(file_path),
-                start = start,
-                end = start + last
+                first_character_index = start,
+                last_character_index = start + last
             )
 
             chunks.append(chunk)
@@ -81,8 +81,8 @@ class Splitter():
             chunk = Chunk(
                 content = content[start: start + last],
                 file_path = str(file_path),
-                start = start,
-                end = start + last
+                first_character_index = start,
+                last_character_index = start + last
             )
 
             chunks.append(chunk)
