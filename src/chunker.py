@@ -7,13 +7,13 @@ class Chunk():
         self,
         content: str,
         file_path: str,
-        start: int,
-        end: int
+        first_character_index: int,
+        last_character_index: int
     ):
         self.content = content
         self.file_path = file_path
-        self.start = start
-        self.end = end
+        self.start = first_character_index
+        self.end = last_character_index
 
 
 class Splitter():
