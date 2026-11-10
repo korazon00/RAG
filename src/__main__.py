@@ -47,7 +47,7 @@ student_result = StudentSearchResults(
     search_results = search_results,
     k = top_k
 )
-print(student_result.model_dump_json(indent=4))
+print(type(student_result.model_dump_json(indent=4)))
 
 
 
