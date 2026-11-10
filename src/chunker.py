@@ -12,8 +12,8 @@ class Chunk():
     ):
         self.content = content
         self.file_path = file_path
-        self.start = first_character_index
-        self.end = last_character_index
+        self.first_character_index = first_character_index
+        self.last_character_index = last_character_index
 
 
 class Splitter():

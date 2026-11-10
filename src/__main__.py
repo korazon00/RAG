@@ -1,7 +1,8 @@
 from pathlib import Path
 from chunker import Chunk, Splitter
 from indexer import BM25
-from data_models import MinimalSource
+from data_models import MinimalSource, UnansweredQuestion
+from rich import print
 import json
 
 
@@ -20,13 +21,15 @@ questions_file = "data/datasets_public/public/UnansweredQuestions/dataset_docs_p
 with open(questions_file, "r") as file:
     d = json.load(file)
 
+print(d["rag_questions"][0])
 
-best_chunks = bm_25.bm_25_score(query, 5)
-retrieved_sources = [MinimalSource.model_validate(chunk) for chunk in best_chunks]
 
-for chunk in retrieved_sources:
-    print(type(chunk))
-    print("#######" * 10)
+# best_chunks = bm_25.bm_25_score(query, 5)
+# retrieved_sources = [MinimalSource.model_validate(chunk) for chunk in best_chunks]
+
+# for chunk in retrieved_sources:
+#     print((chunk))
+#     print("#######" * 10)
 
 
 
