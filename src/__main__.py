@@ -1,7 +1,7 @@
 from pathlib import Path
 from chunker import Chunk, Splitter
 from indexer import BM25
-from data_models import MinimalSource, UnansweredQuestion, RagDataset, MinimalSearchResults
+from data_models import MinimalSource, UnansweredQuestion, RagDataset, MinimalSearchResults, StudentSearchResults
 from rich import print
 import json
 
@@ -43,7 +43,11 @@ for question in rag_dataset.rag_questions:
     )
     search_results.append(result)
 
-print(search_results)
+student_result = StudentSearchResults(
+    search_results = search_results,
+    k = top_k
+)
+print(student_result.model_dump_json(indent=4))
 
 
 
