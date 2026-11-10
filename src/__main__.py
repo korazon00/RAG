@@ -27,19 +27,21 @@ unanswered_question = [
 
 rag_dataset = RagDataset(rag_questions = unanswered_question)
 
+search_results = []
 
 for question in rag_dataset.rag_questions:
 
     best_chunks = bm_25.bm_25_score(question.question, top_k)
     retrieved_sources = [MinimalSource.model_validate(chunk) for chunk in best_chunks]
 
-    print([source.model_dump() for source in retrieved_sources])
+    # print([source.model_dump() for source in retrieved_sources])
 
-    search_results = [MinimalSearchResults.model_validate(
-        question.question_id,
-        question.question,
-        [source.model_dump() for source in retrieved_sources]
-    )]
+    result = MinimalSearchResults(
+        question_id = question.question_id,
+        question = question.question,
+        retrieved_sources = [source.model_dump() for source in retrieved_sources]
+    )
+    search_results.append(result)
 
 print(search_results)
 
