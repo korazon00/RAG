@@ -44,7 +44,7 @@ class Splitter():
                 last = len(text)
 
             chunk = Chunk(
-                content = content[start: start+last],
+                content = content[start: start+last] + " " + str(file_path),
                 file_path = str(file_path),
                 first_character_index = start,
                 last_character_index = start + last
@@ -70,16 +70,16 @@ class Splitter():
             text = content[start: limit]
 
             if "class" in text:
-                class_pos = text.rfind("class ")
+                class_pos = text.rfind("class")
             if "def" in text:
-                def_pos = text.rfind("def ")
+                def_pos = text.rfind("def")
             if (class_pos + def_pos) <= 0:
                 last = len(text)
             else:
                 last = max(class_pos, def_pos)
 
             chunk = Chunk(
-                content = content[start: start + last],
+                content = content[start: start + last] + " " + str(file_path),
                 file_path = str(file_path),
                 first_character_index = start,
                 last_character_index = start + last

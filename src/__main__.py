@@ -9,14 +9,14 @@ import json
 query = "how to configure the OpenAI ?"
 
 search_results = []
-top_k = 2
+top_k = 5
 
 splitter = Splitter(max_chunk_size=2000)
-chunks = splitter.splitter("vllm-0.10.1")
+chunks = splitter.splitter("data/raw/vllm-0.10.1")
 
 bm_25 = BM25(chunks)
 
-questions_file = "data/datasets_public/public/UnansweredQuestions/dataset_docs_public.json"
+questions_file = "data/datasets_public/public/AnsweredQuestions/dataset_docs_public.json"
 
 with open(questions_file, "r") as file:
     questions = json.load(file)
@@ -34,8 +34,6 @@ for question in rag_dataset.rag_questions:
     best_chunks = bm_25.bm_25_score(question.question, top_k)
     retrieved_sources = [MinimalSource.model_validate(chunk) for chunk in best_chunks]
 
-    # print([source.model_dump() for source in retrieved_sources])
-
     result = MinimalSearchResults(
         question_id = question.question_id,
         question = question.question,
@@ -46,8 +44,11 @@ for question in rag_dataset.rag_questions:
 student_result = StudentSearchResults(
     search_results = search_results,
     k = top_k
-)
-print(type(student_result.model_dump_json(indent=4)))
+    )
+
+with open("output.json", "w") as f:
+    f.write(student_result.model_dump_json(indent=4))
+
 
 
 

@@ -20,14 +20,14 @@ class BM25():
 
 
     def tokenizer(self, text):
-        pattern = r'[a-zA-Z0-9]+'
+        pattern = r'[{-}a-zA-Z0-9_-]+'
         return re.findall(string=text, pattern=pattern)
 
     def chunk_tokenizer(self) -> List[List[str]]:
         res = []
         i = 0
         for chunk in self.chunks:
-            res.append(self.tokenizer(chunk.content))
+            res.append(self.tokenizer(chunk.content.lower()))
         return res
 
     def document_frequency(self, chunks_words: List[List[str]]) -> Dict[str, int]:
