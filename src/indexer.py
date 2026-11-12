@@ -1,5 +1,6 @@
 from typing import List, Dict
 from chunker import Chunk
+from pathlib import Path
 import math
 import time
 import re
@@ -19,16 +20,48 @@ class BM25():
         self.avgdl = self.average_document_length()
 
 
-    def tokenizer(self, text):
-        pattern = r'[{-}a-zA-Z0-9_-]+'
-        return re.findall(string=text, pattern=pattern)
+    # def tokenizer(self, text: str, path: str) -> list[str]:
+    #     text_pattern = re.compile(
+    #         r"[^\W_]+(?:[_'-][^\W_]+)*")
+    #     py_pattern = re.compile(r'[a-zA-Z0-9_{}-]+')
+    #     suffix = Path(path).suffix
+    #     if suffix in {".md", ".txt"}:
+    #         return text_pattern.findall(text.lower())
+    #     elif suffix == ".py" :
+    #         return py_pattern.findall(text.lower())
+    #     else:
+    #         return []
+        
+    def tokenizer(self, text: str, path: str) -> list[str]:
+        suffix = Path(path).suffix.lower()
+
+        patterns = {
+            ".md": r"[^\W_]+(?:[_'-][^\W_]+)*",
+            ".txt": r"[^\W_]+(?:[_'-][^\W_]+)*",
+            ".py": r'[a-zA-Z0-9_{}-]+'
+        }
+
+        pattern = patterns.get(suffix)
+
+        if pattern is None:
+            return []
+
+        return re.findall(pattern, text.lower())
+
+    # def tokenizer(self, text):
+    #     pattern = r'[a-zA-Z0-9_{}-]+'
+    #     return re.findall(string=text, pattern=pattern)
 
     def chunk_tokenizer(self) -> List[List[str]]:
-        res = []
-        i = 0
-        for chunk in self.chunks:
-            res.append(self.tokenizer(chunk.content.lower()))
-        return res
+        # res = []
+
+        # for chunk in self.chunks:
+        #     res.append(self.tokenizer(chunk.content.lower()), path=chunk.file_path)
+        # return res
+        return [
+            self.tokenizer(chunk.content, chunk.file_path)
+            for chunk in self.chunks
+        ]
 
     def document_frequency(self, chunks_words: List[List[str]]) -> Dict[str, int]:
         
