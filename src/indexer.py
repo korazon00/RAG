@@ -100,8 +100,12 @@ class BM25():
         return tf_score
 
 
+    def querytokenizer(self, query: str) -> list[str]:
+        pattern = r"[^\W]+(?:['-][^\W]+)*"
+        return re.findall(pattern, query.lower())
+
     def compute_score(self, query: str,document: List[str]):
-        query_tokens = query.lower().split()
+        query_tokens = self.querytokenizer(query)
         query_words  = {w: 0 for w in query_tokens}
 
         word_score = 0
