@@ -9,7 +9,7 @@ from tqdm import tqdm
 
 class BM25():
     def __init__(self,chunks: List[Chunk]):
-        self.chunks  = chunks
+        self.chunks = chunks
         self.N = len(chunks)
         self.K1 = 1.2
         self.b = 0.75

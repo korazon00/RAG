@@ -16,7 +16,7 @@ chunks = splitter.splitter("data/raw/vllm-0.10.1")
 
 bm_25 = BM25(chunks)
 
-questions_file = "data/datasets_public/public/AnsweredQuestions/dataset_code_public.json"
+questions_file = "data/datasets_public/private/UnansweredQuestions/dataset_code_private.json"
 
 with open(questions_file, "r") as file:
     questions = json.load(file)

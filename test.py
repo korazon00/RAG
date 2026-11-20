@@ -1,25 +1,19 @@
 
+from transformers import AutoTokenizer
+# from chunker import Chunk
 
-# n = input()
+def build_prompt() -> str:
+    model_name = "Qwen/Qwen3-0.6B"
 
-# start = n[0]
-# end = n[1]
-# h = int(ord(end) - ord(start))
-# s = n[2:]
+    tokenizer = AutoTokenizer.from_pretrained(model_name)
 
-# for i in range(int(s)):
-#     # print(start)
-#     start = chr(ord(start) + h)
-import random
+    text = "how to configure the OpenAI ?"
 
-j = 0
-l = 0
-for _ in range(10000):
-    examples = ["sabt", "jm3a"]
-    ch = random.choice(examples)
-    if ch is examples[0]:
-        l += 1
-    else:
-        j += 1
+    tokens = tokenizer.encode(text)
 
-print(f"sabt: {l}, jm3a: {j}")
+    for t in tokens:
+        print(tokenizer.decode(t))
+
+    print((tokens))
+
+build_prompt()
