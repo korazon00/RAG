@@ -14,7 +14,7 @@ max_context = config.max_position_embeddings
 reserved = 512
 
 
-def build_prompt(chunks: List, query: str) -> str:
+def build_prompt(chunks: List[Chunk], query: str) -> str:
 
     max_token = max_context - reserved
 
