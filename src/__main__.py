@@ -1,7 +1,7 @@
 from pathlib import Path
 from chunker import Chunk, Splitter
 from indexer import BM25
-from augment import build_prompt
+from generation import build_prompt, generate
 from data_models import MinimalSource, UnansweredQuestion, RagDataset, MinimalSearchResults, StudentSearchResults
 from rich import print
 import json
@@ -52,5 +52,6 @@ questions_file = "data/datasets_public/private/UnansweredQuestions/dataset_code_
 
 
 best_chunks = bm_25.bm_25_score(query, top_k)
-print(build_prompt(best_chunks, query))
-
+prompt = build_prompt(best_chunks, query)
+answer = generate(prompt)
+print(answer)
