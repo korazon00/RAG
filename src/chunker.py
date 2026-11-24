@@ -1,5 +1,6 @@
 from pathlib import Path
 from typing import List
+from tqdm import tqdm
 
 
 class Chunk():
@@ -97,7 +98,7 @@ class Splitter():
 
         vllm = Path(path)
 
-        for file_path in vllm.rglob("*"):
+        for file_path in tqdm(vllm.rglob("*")):
             if file_path.suffix in [".txt", ".md"]:
                 content = file_path.read_text()
                 chunks += self.text_splitter(

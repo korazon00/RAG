@@ -49,7 +49,7 @@ def build_prompt(chunks: List[Chunk], query: str) -> str:
     messages,
     tokenize=False,
     add_generation_prompt=True,
-    enable_thinking=False  # ← this removes the  block
+    enable_thinking=False
 )   
 
 def generate(prompt: str) -> str:
