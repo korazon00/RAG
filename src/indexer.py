@@ -129,6 +129,6 @@ class BM25():
 
         sorted_scores = sorted(chunks_scores.items(), key=lambda x: x[1], reverse=True)
 
-        best_chunks = [self.chunks[index] for index, score in sorted_scores]
+        best_chunks = [self.chunks[index] for index, _ in sorted_scores]
         
         return best_chunks[:top_k]
