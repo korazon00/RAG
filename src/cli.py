@@ -38,6 +38,7 @@ class CLI():
         chunks = splitter.splitter(self.raw_path)
         with open(self.index_path, "w") as f:
             json.dump([chunk.__dict__ for chunk in chunks], f, indent=2)
+        self.bm_25 = self.get_bm25
 
 
     def search(self, query, k):
@@ -64,7 +65,7 @@ class CLI():
 
         search_results = []
 
-        for q in dataset:
+        for q in dataset.rag_questions:
             best_chunks = self.search(q.question, k)
             retrieved_sources = [
                 MinimalSource.model_validate(ch) for ch in best_chunks
