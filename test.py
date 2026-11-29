@@ -5,16 +5,16 @@
             "question": "What HTTP endpoint is used to dynamically load a LoRA adapter in vLLM?",
             "retrieved_sources": [
                 {
-                    "file_path": "data/raw/vllm-0.10.1/docs/features/lora.md",
-                    "first_character_index": 4389,
-                    "last_character_index": 5208
-                },
+      
                 {
                     "file_path": "data/raw/vllm-0.10.1/docs/features/lora.md",
                     "first_character_index": 3468,
                     "last_character_index": 4389
                 },
-                {
+                {              "file_path": "data/raw/vllm-0.10.1/docs/features/lora.md",
+                    "first_character_index": 4389,
+                    "last_character_index": 5208
+                },
                     "file_path": "data/raw/vllm-0.10.1/docs/features/lora.md",
                     "first_character_index": 6119,
                     "last_character_index": 6726

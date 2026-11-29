@@ -9,9 +9,7 @@ from tqdm import tqdm
 import json
 
 
-
-
-class CLI():
+class CLI:
     def __init__(
        self,
        index_path: str = "data/processed/index.json",
@@ -42,11 +40,6 @@ class CLI():
 
 
     def search(self, query, k):
-        # with open("data/processed/index.json", "r") as f:
-        #     chunks_data = json.load(f)
-        #     chunks = [Chunk(**c) for c in chunks_data]
-
-        # bm_25 = BM25(chunks)
 
         best_chunks = self.bm_25.bm_25_score(query, k)
         return (best_chunks)
@@ -88,7 +81,6 @@ class CLI():
             f.write(student_results.model_dump_json(indent=4))
 
             
-
     def answer(self, query, k):
         best_chunks = self.search(query, k)
         prompt = build_prompt(best_chunks, query)
