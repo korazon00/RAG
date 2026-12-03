@@ -36,9 +36,9 @@ class BM25():
         suffix = Path(path).suffix.lower()
 
         patterns = {
-            ".md": r"[^\W_]+(?:[_'-][^\W_]+)*",
-            ".txt": r"[^\W_]+(?:[_'-][^\W_]+)*",
-            ".py": r'[a-zA-Z0-9_{}-]+'
+            ".md": r"[a-zA-Z0-9']+",
+            ".txt": r"[a-zA-Z0-9']+",
+            ".py": r"[a-zA-Z0-9']+"
         }
 
         pattern = patterns.get(suffix)
@@ -101,7 +101,7 @@ class BM25():
 
 
     def querytokenizer(self, query: str) -> list[str]:
-        pattern = r"[^\W]+(?:['-][^\W]+)*"
+        pattern = r"[a-zA-Z0-9']+"
         return re.findall(pattern, query.lower())
 
     def compute_score(self, query: str,document: List[str]):

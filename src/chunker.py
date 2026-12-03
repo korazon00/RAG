@@ -93,7 +93,7 @@ class Splitter():
         return chunks
 
 
-    def splitter(self, path: str) -> List[Chunk]:
+    def splitter(self, path: str) -> List[List[Chunk]]:
         chunks = []
 
         vllm = Path(path)

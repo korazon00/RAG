@@ -17,7 +17,7 @@ import pytest
 import soundfile
 import torch
 from datasets import load_dataset
-from evaluate import load
+from src.evaluate import load
 from transformers import AutoTokenizer
 
 from ....utils import RemoteOpenAIServer

@@ -2,6 +2,7 @@ from data_models import MinimalSource, RagDataset, MinimalSearchResults, Student
 from pathlib import Path
 from chunker import Chunk, Splitter
 from indexer import BM25
+from evaluate import calculate_recall
 from generation import build_prompt, generate
 from typing import List, Dict
 from rich import print
@@ -58,7 +59,7 @@ class CLI:
 
         search_results = []
 
-        for q in dataset.rag_questions:
+        for q in tqdm(dataset.rag_questions):
             best_chunks = self.search(q.question, k)
             retrieved_sources = [
                 MinimalSource.model_validate(ch) for ch in best_chunks
@@ -114,5 +115,18 @@ class CLI:
         with open(output_file, "w") as f:
             f.write(res_and_ans.model_dump_json(indent=4))
 
+
     def evaluate(self, student_search_results_path, dataset_path):
-        ...
+
+        with open(student_search_results_path, "r") as f:
+            search_results = json.load(f)
+
+        with open(dataset_path, "r") as f:
+             ground_truth = json.load(f)
+
+        recall = calculate_recall(
+            ground_truth["rag_questions"],
+            search_results["search_results"]
+            )
+
+        print(recall)
